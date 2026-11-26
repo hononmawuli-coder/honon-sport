@@ -1,162 +1,88 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Honon Sport</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Honon Sport — Ton coach, ton programme, ta progression</title>
 <style>
-  :root{--bg:#0b0f0e;--card:#151b19;--line:#232c29;--accent:#2be58b;--text:#f2f6f4;--muted:#8b9a94}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:90px}
-  .wrap{max-width:720px;margin:0 auto;padding:24px 18px}
-  h1{font-size:28px;margin-bottom:8px}h1 span{color:var(--accent)}
-  h2{font-size:20px;margin:24px 0 12px}p{color:var(--muted);line-height:1.5}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
-  .btn{display:block;width:100%;background:var(--accent);color:#04120a;border:none;border-radius:999px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;margin-top:12px}
-  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-  .btn:disabled{opacity:.5;cursor:not-allowed}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  @media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
-  .opt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;cursor:pointer;font-weight:600;font-size:14px;transition:.15s}
-  .opt.sel{border-color:var(--accent);background:#10261c;color:var(--accent)}
-  .bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:8px}
-  .bar>div{height:100%;background:var(--accent);width:0;transition:.3s}
-  .ex{border-top:1px solid var(--line);padding:12px 0}
-  .ex strong{display:block;margin-bottom:4px}.ex small{color:var(--muted)}
-  .nav{position:fixed;bottom:0;left:0;right:0;background:#0f1513;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 0}
-  .nav button{background:none;border:none;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer}
-  .nav button.on{color:var(--accent)}
-  .pill{display:inline-block;background:#10261c;color:var(--accent);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0b0f14;
+    color: #e8eef5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .wrap { width: 100%; max-width: 420px; }
+  h1 { font-size: 26px; letter-spacing: -0.5px; }
+  h1 span { color: #22c55e; }
+  .tag { color: #8b9bad; font-size: 14px; margin-top: 6px; }
+  .bar { height: 4px; background: #1c2530; border-radius: 99px; margin: 20px 0 28px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 33%; background: #22c55e; border-radius: 99px; }
+  h2 { font-size: 16px; margin-bottom: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sport {
+    background: #141c26;
+    border: 1px solid #223040;
+    border-radius: 12px;
+    padding: 14px 10px;
+    font-size: 14px;
+    color: #dbe6f2;
+    cursor: pointer;
+    text-align: center;
+    transition: all .15s;
+  }
+  .sport.sel { background: #14351f; border-color: #22c55e; color: #4ade80; }
+  .btn {
+    display: block;
+    width: 100%;
+    margin-top: 24px;
+    background: #22c55e;
+    color: #04120a;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(.99); }
+  .note { color: #6b7c8f; font-size: 12px; text-align: center; margin-top: 14px; line-height: 1.5; }
 </style>
 </head>
 <body>
-<div class="wrap" id="app"></div>
-<div class="nav" id="nav"></div>
+<div class="wrap">
+  <h1>Honon <span>Sport</span></h1>
+  <p class="tag">Ton coach, ton programme, ta progression.</p>
+  <div class="bar"><i></i></div>
+
+  <h2>Quel est ton sport ?</h2>
+  <div class="grid" id="sports">
+    <div class="sport">Football</div>
+    <div class="sport">Fitness</div>
+    <div class="sport">Basket</div>
+    <div class="sport">Tennis</div>
+    <div class="sport">Natation</div>
+    <div class="sport">Running</div>
+    <div class="sport">Cyclisme</div>
+    <div class="sport">Boxe</div>
+  </div>
+
+  <a class="btn" href="https://buy.stripe.com/test_00w5kDc8Tesm4yV8GsgEg00">Continuer</a>
+  <p class="note">Jour 1 gratuit · Accès complet 14,99 € · ou 9,99 €/mois</p>
+</div>
+
 <script>
-const SPORTS={Football:["Gardien","Défenseur","Milieu","Attaquant"],Fitness:["Full body","Haut du corps","Bas du corps","Conditioning"],Basket:["Meneur","Arrière","Ailier","Intérieur"],Tennis:["Fond de court","Service-volée","Jeu complet"],Natation:["Nage libre","Dos","Brasse","Papillon"],Running:["5 km","10 km","Semi-marathon","Trail"],Cyclisme:["Route","VTT","Piste"],Boxe:["Débutant","Compétiteur","Loisir"]};
-const LEVELS=["Débutant","Intermédiaire","Avancé"],GOALS=["Vitesse","Force","Endurance","Technique"];
-const state={tab:"accueil",step:0,answers:{sport:null,spec:null,level:null,goal:null,days:3},profile:null,program:null,done:[],premium:false,openSession:[0,0]};
-state.clientId=localStorage.getItem("honon_client")||("c_"+Math.random().toString(36).slice(2)+Date.now().toString(36));
-localStorage.setItem("honon_client",state.clientId);
-try{Object.assign(state,JSON.parse(localStorage.getItem("honon_state")||"{}"),{clientId:state.clientId,tab:"accueil"})}catch(e){}
-function save(){localStorage.setItem("honon_state",JSON.stringify({answers:state.answers,profile:state.profile,program:state.program,done:state.done,premium:state.premium}))}
-function generateProgram(a){
-  const vol={Débutant:.8,Intermédiaire:1,Avancé:1.25}[a.level];
-  const focus={Vitesse:"explosivité et appuis",Force:"charge et gainage",Endurance:"volume et capacité",Technique:"qualité de mouvement"}[a.goal];
-  const base={
-    Football:[["Vivacité & appuis","Échelle de rythme 4x20 m","Sprints 6x20 m récup 60 s","Gainage 3x40 s"],["Endurance intermittente","30/30 x 10","Jeu réduit 4v4 3x4 min","Course continue 15 min"],["Force & frappe","Squats 4x8","Fentes 3x10/jambe","Frappes 3x10"],["Technique","Conduite de balle 8 min","Passes en mouvement 3x3 min","Contrôle orienté 3x2 min"]],
-    Fitness:[["Full body force","Squat 4x8","Développé 4x8","Tirage 4x8","Gainage 3x45 s"],["Haut du corps","Pompes 4x12","Tractions 4x6","Épaules 3x12"],["Bas du corps","Soulevé de terre 4x6","Fentes 3x12","Mollets 3x15"],["Conditioning","Burpees 4x15","Rameur 6x1 min","Mountain climbers 4x30 s"]],
-    Basket:[["Changements de direction","Défense en pas chassés 4x20 s","Sprints navette 6x","Dribble 8 min"],["Détente","Squat jump 4x8","Box jump 4x6","Fentes sautées 3x10"],["Tir & jeu de jambes","Tirs 100","Pas de pivot 3x2 min","Lancers 3x10"],["Conditioning","Suicides 5x","Jeu 3v3 4x3 min","Gainage 3x40 s"]],
-    Tennis:[["Déplacements latéraux","Échelle 4x","Sprints latéraux 6x","Split-step 3x20"],["Rotation & service","Rotations médecine-ball 3x10","Services 60","Gainage 3x40 s"],["Endurance de match","Rallyes 3x5 min","Jeu 2 sets","Course 15 min"],["Technique","Coups droits 100","Revers 100","Volées 3x20"]],
-    Natation:[["Technique de nage","Éducatifs 400 m","Pull-buoy 4x100 m","Souffle 4x50 m"],["Volume","8x100 m récup 20 s","200 m souple","Battements 4x50 m"],["Séries d'allure","4x200 m récup 30 s","50 m sprint x6","Récup 200 m"],["Renforcement","Tractions 4x6","Planche 3x45 s","Épaules élastique 3x15"]],
-    Running:[["Fractionné","6x400 m récup 90 s","Échauffement 15 min","Retour au calme 10 min"],["Allure seuil","3x8 min seuil récup 2 min","Footing 10 min","Gainage 3x40 s"],["Sortie longue","45 à 75 min facile","Étirements 10 min","Hydratation"],["Renforcement","Squats 3x15","Fentes 3x12","Mollets 4x20"]],
-    Cyclisme:[["Intervalles","6x3 min effort récup 3 min","Échauffement 15 min","Cadence 90 rpm"],["Côtes","5x2 min en danseuse","Récup 3 min","Retour au calme 10 min"],["Sortie longue","90 min endurance","Nutrition 60 g/h","Étirements"],["Force au pédalage","4x5 min gros braquet","Récup 4 min","Gainage 3x40 s"]],
-    Boxe:[["Technique","Shadow boxing 4x3 min","Travail de pieds 4x2 min","Corde 6 min"],["Sac","3x3 min sac lourd","Combinaisons 4x2 min","Gainage 3x40 s"],["Conditionnement","Sprints 8x30 m","Burpees 4x12","Corde 3x3 min"],["Sparring / défense","Esquives 4x2 min","Contre-attaques 4x2 min","Récup 10 min"]]
-  }[a.sport];
-  const weeks=[];
-  for(let w=1;w<=4;w++){
-    const sessions=[];
-    for(let d=0;d<a.days;d++){
-      const t=base[d%base.length],sets=Math.max(2,Math.round((3+w*.5)*vol));
-      sessions.push({title:t[0],day:d+1,week:w,duration:40+w*5,
-        warmup:"8 à 12 min : mise en route progressive, mobilité ciblée "+a.sport.toLowerCase()+", 2 séries d'activation.",
-        exercises:t.slice(1).map((n,i)=>({name:n,sets,rest:i===0?"90 s":"60 s",tip:"Concentre-toi sur "+focus+". Qualité avant quantité, garde 2 répétitions en réserve."})),
-        cooldown:"Retour au calme 5 min, étirements, hydratation. Objectif de la semaine : +"+(w*10)+" % de volume."});
-    }
-    weeks.push({week:w,sessions});
-  }
-  return {profile:{sport:a.sport,spec:a.spec,level:a.level,goal:a.goal,days:a.days,
-    summary:a.sport+" · "+a.spec+" · "+a.level+" · objectif "+a.goal.toLowerCase()+" · "+a.days+" séances/semaine",
-    focus:"Priorité : "+focus+" sur 4 semaines."},weeks};
-}
-const app=document.getElementById("app"),nav=document.getElementById("nav");
-function render(){
-  if(!state.program)return renderQuiz();
-  renderNav();
-  if(state.tab==="accueil")renderHome();
-  if(state.tab==="entrainement")renderTraining();
-  if(state.tab==="progres")renderProgress();
-  if(state.tab==="profil")renderProfile();
-}
-function renderNav(){
-  nav.innerHTML=[["accueil","Accueil"],["entrainement","Entraînement"],["progres","Progrès"],["profil","Profil"]]
-    .map(([k,l])=>`<button class="${state.tab===k?"on":""}" data-tab="${k}">${l}</button>`).join("");
-  nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;render()});
-}
-function renderQuiz(){
-  nav.innerHTML="";
-  const a=state.answers;
-  const steps=[{q:"Quel est ton sport ?",key:"sport",opts:Object.keys(SPORTS)},
-    {q:"Ton poste ou spécialité ?",key:"spec",opts:a.sport?SPORTS[a.sport]:[]},
-    {q:"Ton niveau ?",key:"level",opts:LEVELS},
-    {q:"Ton objectif principal ?",key:"goal",opts:GOALS},
-    {q:"Combien de jours par semaine ?",key:"days",opts:[2,3,4,5,6]}];
-  const s=steps[state.step];
-  app.innerHTML=`<h1>Honon <span>Sport</span></h1><p>Ton coach, ton programme, ta progression.</p>
-    <div class="bar"><div style="width:${state.step/steps.length*100}%"></div></div><h2>${s.q}</h2>
-    <div class="grid">${s.opts.map(o=>`<div class="opt ${a[s.key]===o?"sel":""}" data-v="${o}">${o}</div>`).join("")}</div>
-    <button class="btn" id="next" ${a[s.key]===null?"disabled":""}>${state.step===steps.length-1?"Générer mon programme":"Continuer"}</button>`;
-  app.querySelectorAll(".opt").forEach(el=>el.onclick=()=>{a[s.key]=s.key==="days"?Number(el.dataset.v):el.dataset.v;if(s.key==="sport")a.spec=null;render()});
-  document.getElementById("next").onclick=()=>{
-    if(state.step<steps.length-1){state.step++;render()}
-    else{const r=generateProgram(a);state.profile=r.profile;state.program=r.weeks;state.done=[];save();render()}
-  };
-}
-function unlocked(wi,si){return state.premium||(wi===0&&si===0)}
-function renderHome(){
-  const total=state.program.reduce((n,w)=>n+w.sessions.length,0),pct=Math.round(state.done.length/total*100);
-  app.innerHTML=`<h1>Salut, <span>${state.profile.sport}</span></h1><p>${state.profile.summary}</p>
-    ${state.premium?'<p style="margin-top:10px"><span class="pill">Premium</span></p>':""}
-    <div class="card" style="margin-top:18px"><strong>Profil sportif</strong><p style="margin-top:6px">${state.profile.focus}</p>
-    <div class="bar"><div style="width:${pct}%"></div></div><p style="margin-top:6px;font-size:13px">${state.done.length}/${total} séances · ${pct} %</p></div>
-    <h2>Programme 4 semaines</h2>
-    ${state.program.map((w,wi)=>`<div class="card"><strong>Semaine ${w.week}</strong>
-      ${w.sessions.map((s,si)=>{const k=wi+"-"+si,u=unlocked(wi,si);return `<div class="ex"><strong>${u?s.title:"🔒 "+s.title}</strong>
-      <small>Jour ${s.day} · ${s.duration} min · ${s.exercises.length} exercices</small>
-      ${u?`<button class="btn ghost" data-open="${k}">Voir la séance</button>`:""}</div>`}).join("")}</div>`).join("")}
-    ${state.premium?"":`<div class="card"><strong>Débloque tout le programme</strong>
-      <p style="margin-top:6px">Jour 1 gratuit. Accès complet 14,99 € (paiement unique) ou 9,99 €/mois.</p>
-      <button class="btn" data-buy="once">Accès complet — 14,99 €</button>
-      <button class="btn ghost" data-buy="monthly">Abonnement — 9,99 €/mois</button></div>`}`;
-  app.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const [wi,si]=b.dataset.open.split("-").map(Number);state.tab="entrainement";state.openSession=[wi,si];render()});
-  app.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buy(b.dataset.buy));
-}
-function renderTraining(){
-  const [wi,si]=state.openSession,s=state.program[wi].sessions[si],k=wi+"-"+si,done=state.done.includes(k);
-  app.innerHTML=`<h1>${s.title}</h1><p>Semaine ${s.week} · Jour ${s.day} · ${s.duration} min</p>
-    <div class="card" style="margin-top:16px"><strong>Échauffement</strong><p style="margin-top:6px">${s.warmup}</p></div>
-    <div class="card"><strong>Exercices</strong>${s.exercises.map(e=>`<div class="ex"><strong>${e.name}</strong>
-      <small>${e.sets} séries · repos ${e.rest}</small><p style="margin-top:4px;font-size:13px">${e.tip}</p></div>`).join("")}</div>
-    <div class="card"><strong>Récupération</strong><p style="margin-top:6px">${s.cooldown}</p></div>
-    <button class="btn" id="finish">${done?"Séance terminée ✓ (annuler)":"Séance terminée"}</button>`;
-  document.getElementById("finish").onclick=()=>{if(done)state.done=state.done.filter(x=>x!==k);else state.done.push(k);save();render()};
-}
-function renderProgress(){
-  const total=state.program.reduce((n,w)=>n+w.sessions.length,0),pct=Math.round(state.done.length/total*100);
-  app.innerHTML=`<h1>Progrès</h1><div class="card" style="margin-top:16px"><strong>${pct} % du programme</strong>
-    <div class="bar"><div style="width:${pct}%"></div></div><p style="margin-top:8px">${state.done.length} séance(s) terminée(s) sur ${total}</p></div>
-    <div class="card"><strong>Streak</strong><p style="margin-top:6px">${state.done.length>0?state.done.length+" séances cumulées, continue !":"Aucune séance encore. Lance-toi."}</p></div>`;
-}
-function renderProfile(){
-  app.innerHTML=`<h1>Profil</h1><div class="card" style="margin-top:16px"><strong>${state.profile.sport} · ${state.profile.spec}</strong>
-    <p style="margin-top:6px">${state.profile.summary}</p><p style="margin-top:6px">${state.profile.focus}</p></div>
-    <button class="btn ghost" id="reset">Refaire le questionnaire</button>`;
-  document.getElementById("reset").onclick=()=>{state.program=null;state.done=[];state.step=0;
-    state.answers={sport:null,spec:null,level:null,goal:null,days:3};save();render()};
-}
-async function buy(plan){
-  try{
-    const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({plan,clientId:state.clientId})});
-    const d=await r.json();
-    if(d.url)location.href=d.url;else alert("Paiement indisponible : "+(d.error||""));
-  }catch(e){alert("Impossible de contacter le serveur de paiement.")}
-}
-async function checkAccess(){
-  try{const r=await fetch("/api/access?clientId="+encodeURIComponent(state.clientId));const d=await r.json();if(d.premium){state.premium=true;save()}}catch(e){}
-}
-const p=new URLSearchParams(location.search);
-if(p.get("checkout")==="success"){state.premium=true;save();history.replaceState({},"","/")}
-checkAccess().then(render);
+  document.querySelectorAll('.sport').forEach(function (el) {
+    el.addEventListener('click', function () {
+      document.querySelectorAll('.sport').forEach(function (x) { x.classList.remove('sel'); });
+      el.classList.add('sel');
+    });
+  });
 </script>
 </body>
 </html>
