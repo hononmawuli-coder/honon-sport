@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merci — Honon Sport</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0b0f14;
+    color: #e8eef5;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+  .wrap { width: 100%; max-width: 460px; }
+  .check {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #14351f; border: 2px solid #22c55e;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; color: #4ade80; margin-bottom: 18px;
+  }
+  h1 { font-size: 26px; letter-spacing: -0.5px; }
+  h1 span { color: #22c55e; }
+  .sub { color: #8b9bad; font-size: 15px; margin-top: 8px; line-height: 1.5; }
+  h2 { font-size: 16px; margin: 28px 0 12px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .prog {
+    display: block;
+    background: #141c26;
+    border: 1px solid #223040;
+    border-radius: 12px;
+    padding: 16px 10px;
+    font-size: 14px;
+    color: #dbe6f2;
+    text-align: center;
+    text-decoration: none;
+    transition: all .15s;
+  }
+  .prog:active { background: #14351f; border-color: #22c55e; color: #4ade80; }
+  .prog b { display: block; font-size: 15px; margin-bottom: 4px; }
+  .prog small { color: #6b7c8f; font-size: 11px; }
+  .note {
+    color: #6b7c8f; font-size: 13px; line-height: 1.6;
+    margin-top: 28px; padding-top: 20px; border-top: 1px solid #1c2530;
+  }
+  .note strong { color: #8b9bad; }
+  .back {
+    display: block; text-align: center; margin-top: 24px;
+    color: #22c55e; font-size: 14px; text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="check">✓</div>
+  <h1>Merci, bienvenue dans <span>Honon Sport</span></h1>
+  <p class="sub">Ton paiement est validé. Ton programme est prêt : choisis ton sport et commence aujourd'hui.</p>
+
+  <h2>Ton programme</h2>
+  <div class="grid">
+    <a class="prog" href="Programme%20Football%20-%20Honon%20Sport.pdf" target="_blank"><b>Football</b><small>4 semaines</small></a>
+    <a class="prog" href="Programme%20Fitness%20-%20Honon%20Sport.pdf" target="_blank"><b>Fitness</b><small>4 semaines</small></a>
+    <a class="prog" href="Programme%20Basket%20-%20Honon%20Sport.pdf" target="_blank"><b>Basket</b><small>4 semaines</small></a>
+    <a class="prog" href="Programme%20Tennis%20-%20Honon%20Sport.pdf" target="_blank"><b>Tennis</b><small>4 semaines</small></a>
+    <a class="prog" href="Programme%20Natation%20-%20Honon%20Sport.pdf" target="_blank"><b>Natation</b><small>4 semaines</small></a>
+    <a class="prog" href="Programme%20de%20course%20%C3%A0%20pied%20-%20Honon%20Sport.pdf" target="_blank"><b>Running</b><small>4 semaines</small></a>
+    <a class="prog" href="Programme%20Cyclisme%20-%20Honon%20Sport.pdf" target="_blank"><b>Cyclisme</b><small>4 semaines</small></a>
+    <a class="prog" href="Programme%20Boxe%20-%20Honon%20Sport.pdf" target="_blank"><b>Boxe</b><small>4 semaines</small></a>
+  </div>
+
+  <p class="note">
+    <strong>Comment ça marche :</strong> ouvre le PDF de ton sport, imprime-le ou garde-le sur ton téléphone, et suis les séances semaine par semaine. 3 séances par semaine, 45 à 60 minutes.
+    <br><br>
+    <strong>Un souci ?</strong> Réponds à l'e-mail de confirmation Stripe, on te répond.
+  </p>
+
+  <a class="back" href="index.html">← Retour à l'accueil</a>
+</div>
+</body>
+</html>
