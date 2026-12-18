@@ -58,12 +58,65 @@ footer{padding:40px 0;border-top:1px solid rgba(244,246,244,.08);color:var(--mut
 <footer><div class="wrap">© Honon Sport</div></footer>
 <script>(function(){var pages=[].slice.call(document.querySelectorAll('[data-page]'));function show(id,section,remember){var target=pages[0];for(var i=0;i<pages.length;i++){if(pages[i].getAttribute('data-page')===id){target=pages[i];}}if(!target){return;}var changed=target.hidden===true;for(var j=0;j<pages.length;j++){pages[j].hidden=pages[j]!==target;}var slug=target.getAttribute('data-page');var links=document.querySelectorAll('a[data-page-link]');for(var k=0;k<links.length;k++){var link=links[k];if(pages.length>1&&link.getAttribute('data-page-link')===slug&&!link.hasAttribute('data-section')&&!link.classList.contains('brand')){link.setAttribute('aria-current','page');}else{link.removeAttribute('aria-current');}}var menus=document.querySelectorAll('details.menu[open]');for(var m=0;m<menus.length;m++){menus[m].open=false;}var element=section?document.getElementById(section):null;if(element){element.scrollIntoView({block:'start'});}else if(changed||!section){window.scrollTo(0,0);}if(remember){try{history.replaceState(null,'','#'+slug+(section?'/'+section:''));}catch(error){}}}document.addEventListener('click',function(event){var node=event.target;var link=node&&node.closest?node.closest('a[data-page-link]'):null;if(!link){var open=document.querySelector('details.menu[open]');if(open&&node&&node.closest&&!node.closest('details.menu')){open.open=false;}return;}event.preventDefault();event.stopImmediatePropagation();show(link.getAttribute('data-page-link'),link.getAttribute('data-section'),true);},true);var parts=location.hash.slice(1).split('/');if(parts[0]){show(decodeURIComponent(parts[0]),parts[1]?decodeURIComponent(parts[1]):null,false);}})();</script>
 <script>(function(){
-var Q=[{k:"sport",t:"Quel est ton sport ?",o:["Football","Fitness","Basket","Tennis","Natation","Running","Cyclisme","Boxe"]},{k:"niveau",t:"Ton niveau actuel ?",o:["Débutant","Intermédiaire","Avancé"]},{k:"objectif",t:"Ton objectif principal ?",o:["Perdre du poids","Prendre du muscle","Progresser dans mon sport","Rester en forme"]},{k:"temps",t:"Combien de temps par séance ?",o:["20 min","30 min","45 min","1 h et plus"]},{k:"jours",t:"Combien de séances par semaine ?",o:["2","3","4","5 et plus"]}];
+var Q=[
+ {k:"sport",t:"Quel est ton sport ?",o:["Football","Fitness","Basket","Tennis","Natation","Running","Cyclisme","Boxe"]},
+ {k:"niveau",t:"Ton niveau actuel ?",o:["Débutant","Intermédiaire","Avancé"]},
+ {k:"objectif",t:"Ton objectif principal ?",o:["Perdre du poids","Prendre du muscle","Progresser dans mon sport","Rester en forme"]},
+ {k:"temps",t:"Combien de temps par séance ?",o:["20 min","30 min","45 min","1 h et plus"]},
+ {k:"jours",t:"Combien de séances par semaine ?",o:["2","3","4","5 et plus"]}
+];
 var a={},step=0;
-var elStep=document.getElementById("hs-step"),elQ=document.getElementById("hs-question"),elOpt=document.getElementById("hs-options"),elBack=document.getElementById("hs-back-wrap"),elBackBtn=document.getElementById("hs-back"),elRestart=document.getElementById("hs-restart"),sec=document.getElementById("ta-premiere-seance"),elTitre=document.getElementById("hs-seance-titre"),elNom=document.getElementById("hs-seance-nom"),elListe=document.getElementById("hs-seance-liste");
+var elStep=document.getElementById("hs-step");
+var elQ=document.getElementById("hs-question");
+var elOpt=document.getElementById("hs-options");
+var elBack=document.getElementById("hs-back-wrap");
+var elBackBtn=document.getElementById("hs-back");
+var elRestart=document.getElementById("hs-restart");
+var sec=document.getElementById("ta-premiere-seance");
+var elTitre=document.getElementById("hs-seance-titre");
+var elNom=document.getElementById("hs-seance-nom");
+var elListe=document.getElementById("hs-seance-liste");
 if(!elOpt){return;}
-function render(){if(step>=Q.length){finish();return;}var q=Q[step];elStep.textContent="Question "+(step+1)+" sur "+Q.length;elQ.textContent=q.t;elOpt.innerHTML="";q.o.forEach(function(v){var b=document.createElement("button");b.type="button";b.className="btn btn-alt";b.textContent=v;b.addEventListener("click",function(){a[q.k]=v;step++;render();});elOpt.appendChild(b);});elBack.hidden=step===0;}
-function finish(){elStep.textContent="Ton profil sportif";elQ.textContent="Profil : "+a.sport+" · "+a.niveau+" · "+a.objectif;elOpt.innerHTML="";elBack.hidden=true;var seances={"2":["Lundi","Jeudi"],"3":["Lundi","Mercredi","Vendredi"],"4":["Lundi","Mardi","Jeudi","Samedi"],"5 et plus":["Lundi","Mardi","Mercredi","Jeudi","Samedi"]};var jours=seances[a.jours]||seances["3"];elTitre.textContent="Séance 1 — "+a.sport;elNom.textContent=a.objectif+" · "+a.temps+" · "+a.niveau;elListe.innerHTML="";["Échauffement 8 min (mobilité + cardio léger)","Bloc principal "+a.temps+" — "+a.sport,"Retour au calme 5 min (étirements)"].forEach(function(t){var li=document.createElement("li");li.textContent=t;elListe.appendChild(li);});var li=document.createElement("li");li.textContent="Jours conseillés : "+jours.join(", ");elListe.appendChild(li);sec.hidden=false;sec.scrollIntoView({block:"start"});}
-if(elBackBtn){elBackBtn.addEventListener("click",function(e){e.preventDefault();if(step>0){step--;render();}});}
-if(elRestart){elRestart.addEventListener("click",function(e){e.preventDefault();a={};step=0;sec.hidden=true;render();});}
+function render(){
+  if(step>=Q.length){finish();return;}
+  var q=Q[step];
+  elStep.textContent="Question "+(step+1)+" sur "+Q.length;
+  elQ.textContent=q.t;
+  elOpt.innerHTML="";
+  for(var i=0;i<q.o.length;i++){
+    (function(v){
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="btn btn-alt";
+      b.textContent=v;
+      b.onclick=function(){a[q.k]=v;step=step+1;render();};
+      elOpt.appendChild(b);
+    })(q.o[i]);
+  }
+  elBack.hidden=(step===0);
+}
+function finish(){
+  elStep.textContent="Ton profil sportif";
+  elQ.textContent="Profil : "+a.sport+" · "+a.niveau+" · "+a.objectif;
+  elOpt.innerHTML="";
+  elBack.hidden=true;
+  var seances={"2":["Lundi","Jeudi"],"3":["Lundi","Mercredi","Vendredi"],"4":["Lundi","Mardi","Jeudi","Samedi"],"5 et plus":["Lundi","Mardi","Mercredi","Jeudi","Samedi"]};
+  var jours=seances[a.jours]||seances["3"];
+  elTitre.textContent="Séance 1 — "+a.sport;
+  elNom.textContent=a.objectif+" · "+a.temps+" · "+a.niveau;
+  elListe.innerHTML="";
+  var lignes=["Échauffement 8 min (mobilité + cardio léger)","Bloc principal "+a.temps+" — "+a.sport,"Retour au calme 5 min (étirements)","Jours conseillés : "+jours.join(", ")];
+  for(var i=0;i<lignes.length;i++){
+    var li=document.createElement("li");
+    li.textContent=lignes[i];
+    elListe.appendChild(li);
+  }
+  sec.hidden=false;
+  sec.scrollIntoView({block:"start"});
+}
+if(elBackBtn){elBackBtn.onclick=function(e){e.preventDefault();if(step>0){step=step-1;render();}};}
+if(elRestart){elRestart.onclick=function(e){e.preventDefault();a={};step=0;sec.hidden=true;render();};}
 render();
+})();</script>
+</body>
+</html>
