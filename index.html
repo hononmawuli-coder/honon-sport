@@ -1,379 +1,159 @@
-<!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Honon Sport — Coaching sportif personnalisé</title>
-  <meta name="description" content="Réponds à 5 questions, reçois un profil sportif et un programme personnalisé.">
-  <meta name="theme-color" content="#0d0d0d">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
-  <style>
-    :root {
-      --bg: #0d0d0d;
-      --bg-veil: rgba(13, 13, 13, 0.85);
-      --alt: #141414;
-      --ink: #f4f6f4;
-      --muted: #a6aba6;
-      --accent: #2be58b;
-      --accent-ink: #0d0d0d;
-      --accent-soft: #143d29;
-      --accent-text: #2be58b;
-      --font-display: 'Archivo', sans-serif;
-      --font-body: 'Archivo', sans-serif;
-      --gutter: 20px;
-      --max: 960px;
-      --card-radius: 16px;
-      --sec-pad: clamp(32px, 5vw, 64px);
+<style>
+  .page { display: none; }
+  .page.is-active { display: block; }
+</style>
+<script>
+(function () {
+  var pages = [].slice.call(document.querySelectorAll('[data-page]'));
+  var navLinks = [].slice.call(document.querySelectorAll('[data-page-link]'));
+
+  function showPage(name) {
+    var valid = ['accueil', 'questionnaire', 'programmes', 'offres'];
+    if (valid.indexOf(name) === -1) name = 'accueil';
+
+    for (var i = 0; i < pages.length; i++) {
+      var match = pages[i].getAttribute('data-page') === name;
+      pages[i].hidden = !match;
+      pages[i].classList.toggle('is-active', match);
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 1.0625rem;
-      line-height: 1.5;
-    }
-
-    a {
-      color: inherit;
-      text-decoration-thickness: 0.08em;
-      text-underline-offset: 0.22em;
-    }
-
-    summary { cursor: pointer; }
-
-    h1, h2, h3 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-weight: 800;
-      line-height: 1.1;
-    }
-    h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.02; }
-    h2 { font-size: clamp(1.5rem, 3.5vw, 2.25rem); }
-    h3 { font-size: clamp(1.2rem, 2.5vw, 1.5rem); line-height: 1.22; }
-
-    p, figure, blockquote { margin: 0; }
-    ul, ol { margin: 0; padding: 0; list-style: none; }
-
-    .wrap {
-      width: min(100% - 2 * var(--gutter), var(--max));
-      margin-inline: auto;
-    }
-
-    .eyebrow {
-      display: block;
-      margin: 0 0 16px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-text);
-    }
-
-    .lede {
-      margin-top: 20px;
-      max-width: 56ch;
-      font-size: clamp(1.06rem, 0.98rem + 0.45vw, 1.28rem);
-      line-height: 1.5;
-      color: var(--muted);
-    }
-
-    .muted { color: var(--muted); }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin-top: 28px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 14px 22px;
-      border-radius: 999px;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      transition: opacity 0.15s ease, transform 0.1s ease;
-    }
-    .btn:hover { opacity: 0.92; }
-    .btn:active { transform: scale(0.98); }
-
-    .btn-alt {
-      background: transparent;
-      border-color: rgba(244, 246, 244, 0.28);
-      color: var(--ink);
-    }
-    .btn-alt:hover {
-      border-color: var(--accent);
-      color: var(--accent-text);
-    }
-
-    .card {
-      background: var(--alt);
-      border: 1px solid rgba(244, 246, 244, 0.08);
-      border-radius: var(--card-radius);
-    }
-
-    .boxed { padding: clamp(20px, 3vw, 36px); }
-    .sec { padding-block: var(--sec-pad); }
-    .sec-head { margin-bottom: 24px; }
-
-    .check {
-      display: grid;
-      gap: 10px;
-      margin-top: 18px;
-    }
-    .check li {
-      position: relative;
-      padding-left: 26px;
-      color: var(--muted);
-    }
-    .check li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.55em;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--bg-veil);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(244, 246, 244, 0.08);
-    }
-
-    .bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
-    }
-
-    .brand {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .nav-links a {
-      padding: 8px 14px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
-    .nav-links a[aria-current="page"],
-    .nav-links a:hover {
-      background: var(--accent-soft);
-      color: var(--accent-text);
-    }
-
-    .phero { padding-block: clamp(40px, 6vw, 80px); }
-    .page[hidden] { display: none; }
-
-    .result-box {
-      margin-top: 28px;
-      border-color: rgba(43, 229, 139, 0.35);
-    }
-
-    footer {
-      padding: 36px 0;
-      border-top: 1px solid rgba(244, 246, 244, 0.08);
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="wrap bar">
-      <a class="brand" href="#accueil" data-page-link="accueil">Honon Sport</a>
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="#accueil" data-page-link="accueil" aria-current="page">Accueil</a>
-        <a href="#questionnaire" data-page-link="questionnaire">Questionnaire</a>
-        <a href="#programmes" data-page-link="programmes">Programmes</a>
-        <a href="#offres" data-page-link="offres">Offres</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="content">
-
-    <!-- PAGE ACCUEIL -->
-    <div class="page" id="accueil" data-page="accueil">
-      <section class="phero">
-        <div class="wrap">
-          <p class="eyebrow">Coaching sportif personnalisé</p>
-          <h1>Ton programme adapté en 5 questions.</h1>
-          <p class="lede">Réponds à quelques questions rapides, découvre ton profil sportif et accède à ta première séance et ton plan de la semaine.</p>
-          <div class="actions">
-            <a class="btn" href="#questionnaire" data-page-link="questionnaire">Commencer le questionnaire</a>
-            <a class="btn btn-alt" href="#programmes" data-page-link="programmes">Voir les programmes</a>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- PAGE QUESTIONNAIRE -->
-    <div class="page" id="questionnaire" data-page="questionnaire" hidden>
-      <section class="phero">
-        <div class="wrap">
-          <div class="card boxed">
-            <p class="eyebrow" id="hs-step">Question 1 sur 5</p>
-            <h2 id="hs-question">Chargement...</h2>
-            <div class="actions" id="hs-options"></div>
-            <div class="actions" id="hs-back-wrap" hidden>
-              <button type="button" class="btn btn-alt" id="hs-back">← Retour</button>
-            </div>
-          </div>
-
-          <div class="card boxed result-box" id="ta-premiere-seance" hidden>
-            <p class="eyebrow">Ta première séance</p>
-            <h3 id="hs-seance-titre"></h3>
-            <p class="muted" id="hs-seance-nom" style="margin-top: 8px;"></p>
-            <ul class="check" id="hs-seance-liste"></ul>
-            <div class="actions">
-              <button type="button" class="btn" id="hs-voir-programme">Voir la suite du programme</button>
-              <button type="button" class="btn btn-alt" id="hs-restart">Recommencer</button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- PAGE PROGRAMMES -->
-    <div class="page" id="programmes" data-page="programmes" hidden>
-      <section class="phero">
-        <div class="wrap">
-          <div class="sec-head">
-            <p class="eyebrow">La suite de ton programme</p>
-            <h2 id="hs-prog-titre">Semaine 1 — Ton sport</h2>
-            <p class="muted" id="hs-prog-nom" style="margin-top: 8px;">Fais d'abord le questionnaire pour personnaliser ce plan.</p>
-          </div>
-          <div class="card boxed">
-            <ul class="check" id="hs-prog-liste">
-              <li>Séance 1 : échauffement 8 min + bloc principal</li>
-              <li>Séance 2 : renforcement + cardio léger</li>
-              <li>Séance 3 : technique et mobilité</li>
-              <li>Séance 4 : récupération active (étirements)</li>
-            </ul>
-            <div class="actions">
-              <a class="btn" href="#offres" data-page-link="offres">Voir les offres</a>
-              <a class="btn btn-alt" href="#questionnaire" data-page-link="questionnaire">Refaire le questionnaire</a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- PAGE OFFRES -->
-    <div class="page" id="offres" data-page="offres" hidden>
-      <section class="phero">
-        <div class="wrap">
-          <div class="sec-head">
-            <p class="eyebrow">Offres</p>
-            <h2>Passe au niveau supérieur</h2>
-            <p class="lede">Choisis la formule qui correspond à tes objectifs et à ton rythme d'entraînement.</p>
-          </div>
-          <div class="card boxed">
-            <h3>Programme Personnalisé Complet</h3>
-            <ul class="check">
-              <li>Plan d'entraînement adapté à ton sport et ton niveau</li>
-              <li>Progression sur plusieurs semaines</li>
-              <li>Conseils de récupération et mobilité</li>
-            </ul>
-            <div class="actions">
-              <a class="btn" href="#questionnaire" data-page-link="questionnaire">Créer mon profil</a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-  </main>
-
-  <footer>
-    <div class="wrap">© Honon Sport</div>
-  </footer>
-
-  <script>
-    (function () {
-      var pages = [].slice.call(document.querySelectorAll('[data-page]'));
-      var navLinks = [].slice.call(document.querySelectorAll('[data-page-link]'));
-
-      function showPage(name) {
-        var found = false;
-        for (var i = 0; i < pages.length; i++) {
-          var isMatch = pages[i].getAttribute('data-page') === name;
-          pages[i].hidden = !isMatch;
-          if (isMatch) found = true;
-        }
-        if (!found) {
-          for (var j = 0; j < pages.length; j++) {
-            pages[j].hidden = pages[j].getAttribute('data-page') !== 'accueil';
-          }
-          name = 'accueil';
-        }
-        for (var k = 0; k < navLinks.length; k++) {
-          if (navLinks[k].getAttribute('data-page-link') === name) {
-            navLinks[k].setAttribute('aria-current', 'page');
-          } else {
-            navLinks[k].removeAttribute('aria-current');
-          }
-        }
-        window.scrollTo(0, 0);
+    for (var k = 0; k < navLinks.length; k++) {
+      if (navLinks[k].getAttribute('data-page-link') === name) {
+        navLinks[k].setAttribute('aria-current', 'page');
+      } else {
+        navLinks[k].removeAttribute('aria-current');
       }
+    }
+    window.scrollTo(0, 0);
+  }
 
-      for (var i = 0; i < navLinks.length; i++) {
-        navLinks[i].addEventListener('click', function (e) {
-          var target = this.getAttribute('data-page-link');
-          if (target) {
-            e.preventDefault();
-            showPage(target);
-            history.replaceState(null, '', '#' + target);
-          }
-        });
-      }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('[data-page-link]');
+    if (!link) return;
+    var target = link.getAttribute('data-page-link');
+    if (!target) return;
+    e.preventDefault();
+    location.hash = target;
+    showPage(target);
+  });
 
-      var initial = location.hash ? location.hash.replace('#', '') : 'accueil';
-      showPage(initial);
+  window.addEventListener('hashchange', function () {
+    showPage(location.hash.replace('#', ''));
+  });
 
-      // Questionnaire
-      var Q = [
-        { k: 'sport', t: 'Quel est ton sport ?', o: ['Football', 'Fitness', 'Basket', 'Tennis', 'Natation', 'Running'] },
-        { k: 'niveau', t: 'Ton niveau actuel ?', o: ['Débutant', 'Intermédiaire', 'Avancé'] },
-        { k: 'objectif', t: 'Ton objectif principal ?', o: ['Perdre du poids', 'Prendre du muscle', 'Progresser dans mon sport', 'Améliorer mon cardio'] },
-        { k: 'temps', t: 'Combien de temps par séance ?', o: ['20 min', '30 min', '45 min', '1 h et plus'] },
-        { k: '
+  var Q = [
+    { k: 'sport', t: 'Quel est ton sport ?', o: ['Football', 'Fitness', 'Basket', 'Tennis', 'Natation', 'Running'] },
+    { k: 'niveau', t: 'Ton niveau actuel ?', o: ['Débutant', 'Intermédiaire', 'Avancé'] },
+    { k: 'objectif', t: 'Ton objectif principal ?', o: ['Perdre du poids', 'Prendre du muscle', 'Progresser dans mon sport', 'Améliorer mon cardio'] },
+    { k: 'temps', t: 'Combien de temps par séance ?', o: ['20 min', '30 min', '45 min', '1 h et plus'] },
+    { k: 'jours', t: 'Combien de séances par semaine ?', o: ['2', '3', '4', '5 et plus'] }
+  ];
+
+  var a = {};
+  var step = 0;
+
+  var elStep = document.getElementById('hs-step');
+  var elQ = document.getElementById('hs-question');
+  var elOpt = document.getElementById('hs-options');
+  var elBackWrap = document.getElementById('hs-back-wrap');
+  var elBackBtn = document.getElementById('hs-back');
+  var elRestart = document.getElementById('hs-restart');
+  var sec = document.getElementById('ta-premiere-seance');
+  var elTitre = document.getElementById('hs-seance-titre');
+  var elNom = document.getElementById('hs-seance-nom');
+  var elListe = document.getElementById('hs-seance-liste');
+  var btnVoir = document.getElementById('hs-voir-programme');
+
+  function render() {
+    if (!elQ || !elOpt) return;
+    if (step >= Q.length) { finish(); return; }
+    var q = Q[step];
+    elStep.textContent = 'Question ' + (step + 1) + ' sur ' + Q.length;
+    elQ.textContent = q.t;
+    elOpt.innerHTML = '';
+
+    q.o.forEach(function (v) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn btn-alt';
+      b.textContent = v;
+      b.addEventListener('click', function () {
+        a[q.k] = v;
+        step += 1;
+        render();
+      });
+      elOpt.appendChild(b);
+    });
+
+    if (elBackWrap) elBackWrap.hidden = (step === 0);
+  }
+
+  function finish() {
+    elStep.textContent = 'Ton profil sportif';
+    elQ.textContent = 'Profil : ' + a.sport + ' · ' + a.niveau + ' · ' + a.objectif;
+    elOpt.innerHTML = '';
+    if (elBackWrap) elBackWrap.hidden = true;
+
+    var seances = {
+      '2': ['Lundi', 'Jeudi'],
+      '3': ['Lundi', 'Mercredi', 'Vendredi'],
+      '4': ['Lundi', 'Mardi', 'Jeudi', 'Samedi']
+    };
+    var jours = seances[a.jours] || seances['3'];
+
+    elTitre.textContent = 'Séance 1 — ' + a.sport;
+    elNom.textContent = a.objectif + ' · ' + a.temps + ' · ' + a.niveau + ' · Jours conseillés : ' + jours.join(', ');
+    elListe.innerHTML = '';
+
+    [
+      'Échauffement 8 min (mobilité + cardio léger)',
+      'Bloc principal ' + a.temps + ' — ' + a.sport + ' (' + a.niveau + ')',
+      'Retour au calme & étirements 5 min'
+    ].forEach(function (txt) {
+      var li = document.createElement('li');
+      li.textContent = txt;
+      elListe.appendChild(li);
+    });
+
+    sec.hidden = false;
+    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function buildProgramme() {
+    var el = document.getElementById('hs-prog-liste');
+    var t = document.getElementById('hs-prog-titre');
+    var n = document.getElementById('hs-prog-nom');
+    if (!el) return;
+    if (t) t.textContent = 'Semaine 1 — ' + (a.sport || 'ton sport');
+    if (n) n.textContent = (a.objectif || 'Ton objectif') + ' · ' + (a.temps || '30 min') + ' · ' + (a.niveau || 'Débutant');
+    el.innerHTML = '';
+    [
+      'Séance 1 : échauffement 8 min + bloc principal ' + (a.temps || '30 min') + ' — ' + (a.sport || 'ton sport'),
+      'Séance 2 : renforcement + cardio léger',
+      'Séance 3 : technique et mobilité',
+      'Séance 4 : récupération active (étirements)'
+    ].forEach(function (txt) {
+      var li = document.createElement('li');
+      li.textContent = txt;
+      el.appendChild(li);
+    });
+  }
+
+  if (elBackBtn) elBackBtn.addEventListener('click', function () {
+    if (step > 0) { step -= 1; render(); }
+  });
+
+  if (elRestart) elRestart.addEventListener('click', function () {
+    a = {}; step = 0; sec.hidden = true; render();
+  });
+
+  if (btnVoir) btnVoir.addEventListener('click', function () {
+    buildProgramme();
+    location.hash = 'programmes';
+    showPage('programmes');
+  });
+
+  showPage((location.hash || '#accueil').replace('#', ''));
+  render();
+})();
+</script>
