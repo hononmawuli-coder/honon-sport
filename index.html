@@ -3,38 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="ecogpt-site" content="2">
 <title>Honon Sport — Coaching sportif personnalisé</title>
-<meta name="description" content="Réponds à 5 questions, reçois un profil sportif et un programme complet semaine par semaine. Football, fitness, basket, tennis, natation, running, cyclisme ou boxe : chaque séance est détaillée, chaque progrès est suivi.">
+<meta name="description" content="Réponds à 5 questions, reçois un profil sportif et un programme complet semaine par semaine.">
 <meta name="theme-color" content="#0d0d0d">
-<!--ecogpt-social-->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Anton&display=swap">
 <style>
-:root{--accent:#2be58b;--accent-2:#ff4d2e;--accent-ink:#0d0d0d;--accent-on-ink:#187e4c;--accent-soft:#143d29;--accent-text:#2be58b;--advance:0.531;--alt:#141414;--art:#164e33;--art-ink:#ffffff;--bg:#0d0d0d;--bg-veil:rgba(13,13,13,0.86);--btn-radius:999px;--card-radius:26px;--col:min(100vw - 2 * var(--gutter), var(--max));--display-case:uppercase;--display-style:normal;--display-tracking:-0.01em;--display-weight:800;--font-body:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;--font-display:'Anton','Archivo',system-ui,sans-serif;--font-label:'Archivo',system-ui,sans-serif;--gutter:20px;--h1:clamp(2.1rem,1.4rem + 3.2vw,4rem);--h2:clamp(1.6rem,1.2rem + 1.8vw,2.6rem);--h3:clamp(1.15rem,1rem + .6vw,1.5rem);--ink:#f4f6f4;--label-case:uppercase;--label-tracking:.12em;--max:1120px;--muted:#9aa39c;--radius-sm:14px;--sec-pad:clamp(56px,7vw,104px)}
+:root{--accent:#2be58b;--accent-ink:#0d0d0d;--accent-soft:#143d29;--accent-text:#2be58b;--alt:#141414;--bg:#0d0d0d;--bg-veil:rgba(13,13,13,0.86);--btn-radius:999px;--card-radius:26px;--font-body:'Archivo',system-ui,-apple-system,sans-serif;--font-display:'Anton','Archivo',sans-serif;--gutter:20px;--h1:clamp(2.1rem,1.4rem + 3.2vw,4rem);--h2:clamp(1.6rem,1.2rem + 1.8vw,2.6rem);--h3:clamp(1.15rem,1rem + .6vw,1.5rem);--ink:#f4f6f4;--max:1120px;--muted:#9aa39c;--radius-sm:14px;--sec-pad:clamp(56px,7vw,104px)}
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;overflow-wrap:break-word}
-img{display:block;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-wrap:break-word}
 a{color:inherit;text-decoration-thickness:.08em;text-underline-offset:.22em}
 summary{cursor:pointer}
-:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
-h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:var(--display-weight);font-style:var(--display-style);letter-spacing:var(--display-tracking);text-transform:var(--display-case);line-height:1.06;text-wrap:balance;overflow-wrap:break-word}
+h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:800;line-height:1.06;text-wrap:balance}
 h1{font-size:var(--h1);line-height:1.02}
 h2{font-size:var(--h2)}
 h3{font-size:var(--h3);line-height:1.22}
 p,figure,blockquote{margin:0}
 ul,ol{margin:0;padding:0;list-style:none}
 .wrap{width:min(100% - 2 * var(--gutter), var(--max));margin-inline:auto}
-.skip{position:absolute;left:12px;top:-80px;z-index:100;padding:10px 16px;border-radius:var(--radius-sm);background:var(--ink);color:var(--bg);text-decoration:none}
-.skip:focus{top:12px}
-.eyebrow{display:block;margin:0 0 16px;font-family:var(--font-label);font-size:.78rem;font-weight:700;line-height:1.3;letter-spacing:var(--label-tracking);text-transform:var(--label-case);color:var(--accent-text)}
-.lede{margin-top:22px;max-width:56ch;font-size:clamp(1.06rem,.98rem + .45vw,1.28rem);line-height:1.6;color:var(--muted);white-space:pre-line}
+.eyebrow{display:block;margin:0 0 16px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text)}
+.lede{margin-top:22px;max-width:56ch;font-size:clamp(1.06rem,.98rem + .45vw,1.28rem);line-height:1.6;color:var(--muted)}
 .muted{color:var(--muted)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border:1px solid transparent;border-radius:var(--btn-radius);background:var(--accent);color:var(--accent-ink);font-family:var(--font-label);font-size:.95rem;font-weight:700;letter-spacing:.01em;text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border:1px solid transparent;border-radius:var(--btn-radius);background:var(--accent);color:var(--accent-ink);font-family:var(--font-body);font-size:.95rem;font-weight:700;text-decoration:none;cursor:pointer}
 .btn-alt{background:transparent;border-color:rgba(244,246,244,.28);color:var(--ink)}
 .card{background:var(--alt);border:1px solid rgba(244,246,244,.08);border-radius:var(--card-radius)}
 .boxed{padding:clamp(20px,3vw,36px)}
@@ -58,139 +48,24 @@ footer{padding:40px 0;border-top:1px solid rgba(244,246,244,.08);color:var(--mut
 </style>
 </head>
 <body>
-<a class="skip" href="#content">Aller au contenu</a>
 <header><div class="wrap bar"><a class="brand" href="#accueil" data-page-link="accueil">Honon Sport</a><details class="menu"><summary aria-label="Menu">Menu</summary><nav><a href="#accueil" data-page-link="accueil" aria-current="page">Accueil</a><a href="#programmes" data-page-link="programmes">Programmes</a><a href="#offres" data-page-link="offres">Offres</a></nav></details></div></header>
 <main id="content">
-
-<!--ecogpt-page:accueil--><div class="page" id="accueil" data-page="accueil"><section class="phero"><div class="wrap phero-in"><p class="eyebrow">Coaching sportif personnalisé</p><h1 style="--fit:11">Ton programme, construit pour toi</h1><p class="lede">Réponds à 5 questions, reçois ton profil sportif et ta première séance gratuitement. La suite du programme, c'est toi qui décides.</p><div class="actions"><a class="btn" href="#questionnaire" data-page-link="questionnaire">Commencer — gratuit</a><a class="btn btn-alt" href="#programmes" data-page-link="programmes">Voir les programmes</a></div></div></section></div>
-
-<!--ecogpt-page:programmes--><div class="page" id="programmes" data-page="programmes" hidden><section class="phero"><div class="wrap phero-in"><p class="eyebrow">Programmes</p><h1 style="--fit:11">Un programme par sport</h1><p class="lede">Football, fitness, basket, tennis, natation, running, cyclisme, boxe. Chaque séance est détaillée, semaine par semaine.</p></div></section><section class="sec"><div class="wrap"><div class="card boxed"><h3>Ce que tu reçois</h3><ul class="check"><li>Un profil sportif selon ton niveau et ton objectif</li><li>Des séances détaillées, avec échauffement et retour au calme</li><li>Un suivi de tes progrès semaine après semaine</li></ul><div class="actions"><a class="btn" href="#questionnaire" data-page-link="questionnaire">Faire mon profil</a>Tu as raison, je t'ai donné un fichier au lieu du code. Voilà le code, à coller dans `index.html` sur GitHub.
-
-Voilà le code. Tu vas dans GitHub → `index.html` → tu sélectionnes tout → tu colles ça → tu valides.
-
-```html
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="ecogpt-site" content="2">
-<title>Honon Sport — Coaching sportif personnalisé</title>
-<meta name="description" content="Réponds à 5 questions, reçois un profil sportif et un programme complet semaine par semaine. Football, fitness, basket, tennis, natation, running, cyclisme ou boxe : chaque séance est détaillée, chaque progrès est suivi.">
-<meta name="theme-color" content="#0d0d0d">
-<!--ecogpt-social-->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Anton&display=swap">
-<style>
-:root{--accent:#2be58b;--accent-2:#ff4d2e;--accent-ink:#0d0d0d;--accent-on-ink:#187e4c;--accent-soft:#143d29;--accent-text:#2be58b;--advance:0.531;--alt:#141414;--art:#164e33;--art-ink:#ffffff;--bg:#0d0d0d;--bg-veil:rgba(13,13,13,0.86);--btn-radius:999px;--card-radius:26px;--col:min(100vw - 2 * var(--gutter), var(--max));--display-case:uppercase;--display-style:normal;--display-tracking:-0.01em;--display-weight:800;--font-body:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;--font-display:'Anton','Archivo',system-ui,sans-serif;--font-label:'Archivo',system-ui,sans-serif;--gutter:20px;--h1:clamp(2.1rem,1.4rem + 3.2vw,4rem);--h2:clamp(1.6rem,1.2rem + 1.8vw,2.6rem);--h3:clamp(1.15rem,1rem + .6vw,1.5rem);--ink:#f4f6f4;--label-case:uppercase;--label-tracking:.12em;--max:1120px;--muted:#9aa39c;--radius-sm:14px;--sec-pad:clamp(56px,7vw,104px)}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;overflow-wrap:break-word}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration-thickness:.08em;text-underline-offset:.22em}
-summary{cursor:pointer}
-:focus-visible{outline:3px solid var(--accent-text);outline-offset:3px}
-h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:var(--display-weight);font-style:var(--display-style);letter-spacing:var(--display-tracking);text-transform:var(--display-case);line-height:1.06;text-wrap:balance;overflow-wrap:break-word}
-h1{font-size:var(--h1);line-height:1.02}
-h2{font-size:var(--h2)}
-h3{font-size:var(--h3);line-height:1.22}
-p,figure,blockquote{margin:0}
-ul,ol{margin:0;padding:0;list-style:none}
-.wrap{width:min(100% - 2 * var(--gutter), var(--max));margin-inline:auto}
-.skip{position:absolute;left:12px;top:-80px;z-index:100;padding:10px 16px;border-radius:var(--radius-sm);background:var(--ink);color:var(--bg);text-decoration:none}
-.skip:focus{top:12px}
-.eyebrow{display:block;margin:0 0 16px;font-family:var(--font-label);font-size:.78rem;font-weight:700;line-height:1.3;letter-spacing:var(--label-tracking);text-transform:var(--label-case);color:var(--accent-text)}
-.lede{margin-top:22px;max-width:56ch;font-size:clamp(1.06rem,.98rem + .45vw,1.28rem);line-height:1.6;color:var(--muted);white-space:pre-line}
-.muted{color:var(--muted)}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border:1px solid transparent;border-radius:var(--btn-radius);background:var(--accent);color:var(--accent-ink);font-family:var(--font-label);font-size:.95rem;font-weight:700;letter-spacing:.01em;text-decoration:none;cursor:pointer}
-.btn-alt{background:transparent;border-color:rgba(244,246,244,.28);color:var(--ink)}
-.card{background:var(--alt);border:1px solid rgba(244,246,244,.08);border-radius:var(--card-radius)}
-.boxed{padding:clamp(20px,3vw,36px)}
-.sec{padding-block:var(--sec-pad)}
-.sec-head{margin-bottom:28px}
-.check{display:grid;gap:10px;margin-top:18px}
-.check li{position:relative;padding-left:26px;color:var(--muted)}
-.check li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-header{position:sticky;top:0;z-index:50;background:var(--bg-veil);backdrop-filter:blur(10px);border-bottom:1px solid rgba(244,246,244,.08)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-.brand{font-family:var(--font-display);font-size:1.15rem;letter-spacing:.02em;text-transform:uppercase;text-decoration:none}
-.menu{position:relative}
-.menu summary{list-style:none;padding:10px 16px;border:1px solid rgba(244,246,244,.2);border-radius:var(--btn-radius);font-size:.9rem;font-weight:700}
-.menu summary::-webkit-details-marker{display:none}
-.menu nav{position:absolute;right:0;top:calc(100% + 8px);display:grid;gap:4px;min-width:190px;padding:10px;background:var(--alt);border:1px solid rgba(244,246,244,.12);border-radius:var(--radius-sm)}
-.menu nav a{padding:10px 12px;border-radius:10px;text-decoration:none;font-size:.95rem}
-.menu nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent-text)}
-.phero{padding-block:clamp(48px,6vw,88px) 0}
-.page[hidden]{display:none}
-footer{padding:40px 0;border-top:1px solid rgba(244,246,244,.08);color:var(--muted);font-size:.9rem}
-</style>
-</head>
-<body>
-<a class="skip" href="#content">Aller au contenu</a>
-<header><div class="wrap bar"><a class="brand" href="#accueil" data-page-link="accueil">Honon Sport</a><details class="menu"><summary aria-label="Menu">Menu</summary><nav><a href="#accueil" data-page-link="accueil" aria-current="page">Accueil</a><a href="#programmes" data-page-link="programmes">Programmes</a><a href="#offres" data-page-link="offres">Offres</a></nav></details></div></header>
-<main id="content">
-
-<!--ecogpt-page:accueil--><div class="page" id="accueil" data-page="accueil"><section class="phero"><div class="wrap phero-in"><p class="eyebrow">Coaching sportif personnalisé</p><h1 style="--fit:11">Ton programme, construit pour toi</h1><p class="lede">Réponds à 5 questions, reçois ton profil sportif et ta première séance gratuitement. La suite du programme, c'est toi qui décides.</p><div class="actions"><a class="btn" href="#questionnaire" data-page-link="questionnaire">Commencer — gratuit</a><a class="btn btn-alt" href="#programmes" data-page-link="programmes">Voir les programmes</a></div></div></section></div>
-
-<!--ecogpt-page:programmes--><div class="page" id="programmes" data-page="programmes" hidden><section class="phero"><div class="wrap phero-in"><p class="eyebrow">Programmes</p><h1 style="--fit:11">Un programme par sport</h1><p class="lede">Football, fitness, basket, tennis, natation, running, cyclisme, boxe. Chaque séance est détaillée, semaine par semaine.</p></div></section><section class="sec"><div class="wrap"><div class="card boxed"><h3>Ce que tu reçois</h3><ul class="check"><li>Un profil sportif selon ton niveau et ton objectif</li><li>Des séances détaillées, avec échauffement et retour au calme</li><li>Un suivi de tes progrès semaine après semaine</li></ul><div class="actions"><a class="btn" href="#questionnaire" data-page-link="questionnaire">Faire mon profil</a></div></div></div></section></div>
-
-<!--ecogpt-page:offres--><div class="page" id="offres" data-page="offres" hidden><section class="phero"><div class="wrap phero-in"><p class="eyebrow">Offres</p><h1 style="--fit:11">Ta première séance est gratuite</h1><p class="lede">Le profil et la première séance ne coûtent rien. Le paiement ne vient qu'après, si tu veux la suite du programme.</p></div></section><section class="sec"><div class="wrap"><div class="card boxed"><h3>La suite du programme</h3><p class="muted">Le programme complet semaine par semaine, avec le suivi de tes progrès.</p><div class="actions"><a class="btn" href="#questionnaire" data-page-link="questionnaire">Commencer gratuitement</a></div></div></div></section></div>
-
-<!--ecogpt-page:questionnaire--><div class="page" id="questionnaire" data-page="questionnaire" hidden><section class="phero"><div class="wrap phero-in"><p class="eyebrow">Jour 1 gratuit · sans carte bancaire</p><h1 style="--fit:11">Réponds à 5 questions, débloque ta première séance</h1><p class="lede">Ton profil sportif est construit en quelques secondes. La première séance s'affiche tout de suite, gratuitement. Le paiement ne vient qu'après, si tu veux la suite du programme.</p></div></section><section class="sec" id="tes-5-questions"><div class="wrap"><div class="sec-head"><h2>Ton profil sportif</h2></div><div class="q-acc" id="hs-quiz"><div class="card boxed" id="hs-card" style="padding:22px"><p class="eyebrow" id="hs-step">Question 1 sur 5</p><h3 id="hs-question">Quel est ton sport ?</h3><div class="actions" id="hs-options"></div><p class="muted" id="hs-back-wrap" hidden style="margin-top:14px"><a href="#questionnaire" id="hs-back">&#8592; Question précédente</a></p></div></div></div></section><section class="sec" id="ta-premiere-seance" hidden><div class="wrap"><div class="sec-head"><h2>Ta première séance — gratuite</h2></div><div class="card boxed" id="hs-seance"><p class="eyebrow" id="hs-seance-titre">Séance 1</p><h3 id="hs-seance-nom">Échauffement + bloc principal</h3><ul class="check" id="hs-seance-liste"></ul><div class="actions"><a class="btn" href="#offres" data-page-link="offres">Voir la suite du programme</a><a class="btn btn-alt" href="#questionnaire" id="hs-restart">Refaire le profil</a></div></div></div></section></div>
-
+ <div class="page" id="accueil" data-page="accueil"><section class="phero"><div class="wrap"><p class="eyebrow">Coaching sportif personnalisé</p><h1>Ton programme, construit pour toi</h1><p class="lede">Réponds à 5 questions, reçois ton profil sportif et ta première séance gratuitement. La suite du programme, c'est toi qui décides.</p><div class="actions"><a class="btn" href="#questionnaire" data-page-link="questionnaire">Commencer — gratuit</a><a class="btn btn-alt" href="#programmes" data-page-link="programmes">Voir les programmes</a></div></div></section></div>
+<div class="page" id="programmes" data-page="programmes" hidden><section class="phero"><div class="wrap"><p class="eyebrow">Programmes</p><h1>Un programme par sport</h1><p class="lede">Football, fitness, basket, tennis, natation, running, cyclisme, boxe. Chaque séance est détaillée, semaine par semaine.</p></div></section><section class="sec"><div class="wrap"><div class="card boxed"><h3>Ce que tu reçois</h3><ul class="check"><li>Un profil sportif selon ton niveau et ton objectif</li><li>Des séances détaillées, avec échauffement et retour au calme</li><li>Un suivi de tes progrès semaine après semaine</li></ul><div class="actions"><a class="btn" href="#questionnaire" data-page-link="questionnaire">Faire mon profil</a></div></div></div></section></div>
+<div class="page" id="offres" data-page="offres" hidden><section class="phero"><div class="wrap"><p class="eyebrow">Offres</p><h1>Ta première séance est gratuite</h1><p class="lede">Le profil et la première séance ne coûtent rien. Le paiement ne vient qu'après, si tu veux la suite du programme.</p></div></section><section class="sec"><div class="wrap"><div class="card boxed"><h3>La suite du programme</h3><p class="muted">Le programme complet semaine par semaine, avec le suivi de tes progrès.</p><div class="actions"><a class="btn" href="#questionnaire" data-page-link="questionnaire">Commencer gratuitement</a></div></div></div></section></div>
+<div class="page" id="questionnaire" data-page="questionnaire" hidden><section class="phero"><div class="wrap"><p class="eyebrow">Jour 1 gratuit · sans carte bancaire</p><h1>Réponds à 5 questions, débloque ta première séance</h1><p class="lede">Ton profil sportif est construit en quelques secondes. La première séance s'affiche tout de suite, gratuitement.</p></div></section><section class="sec" id="tes-5-questions"><div class="wrap"><div class="sec-head"><h2>Ton profil sportif</h2></div><div class="q-acc" id="hs-quiz"><div class="card boxed" id="hs-card" style="padding:22px"><p class="eyebrow" id="hs-step">Question 1 sur 5</p><h3 id="hs-question">Quel est ton sport ?</h3><div class="actions" id="hs-options"></div><p class="muted" id="hs-back-wrap" hidden style="margin-top:14px"><a href="#questionnaire" id="hs-back">&#8592; Question précédente</a></p></div></div></div></section><section class="sec" id="ta-premiere-seance" hidden><div class="wrap"><div class="sec-head"><h2>Ta première séance — gratuite</h2></div><div class="card boxed" id="hs-seance"><p class="eyebrow" id="hs-seance-titre">Séance 1</p><h3 id="hs-seance-nom">Échauffement + bloc principal</h3><ul class="check" id="hs-seance-liste"></ul><div class="actions"><a class="btn" href="#offres" data-page-link="offres">Voir la suite du programme</a><a class="btn btn-alt" href="#questionnaire" id="hs-restart">Refaire le profil</a></div></div></div></section></div>
 </main>
 <footer><div class="wrap">© Honon Sport</div></footer>
-
-<script>(function(){var pages=[].slice.call(document.querySelectorAll('[data-page]'));function show(id,section,remember){var target=pages[0];for(var i=0;i<pages.length;i++){if(pages[i].getAttribute('data-page')===id){target=pages[i];}}if(!target){return;}var changed=target.hidden===true;for(var j=0;j<pages.length;j++){pages[j].hidden=pages[j]!==target;}var slug=target.getAttribute('data-page');var links=document.querySelectorAll('a[data-page-link]');for(var k=0;k<links.length;k++){var link=links[k];if(pages.length>1&&link.getAttribute('data-page-link')===slug&&!link.hasAttribute('data-section')&&!link.classList.contains('brand')){link.setAttribute('aria-current','page');}else{link.removeAttribute('aria-current');}}var menus=document.querySelectorAll('details.menu[open]');for(var m=0;m<menus.length;m++){menus[m].open=false;}var element=section?document.getElementById(section):null;if(element){element.scrollIntoView({block:'start'});}else if(changed||!section){window.scrollTo(0,0);}if(remember){try{history.replaceState(null,'','#'+slug+(section?'/'+section:''));}catch(error){}}}document.addEventListener('click',function(event){var node=event.target;var link=node&&node.closest?node.closest('a[data-page-link]'):null;if(!link){var open=document.querySelector('details.menu[open]');if(open&&node&&node.closest&&!node.closest('details.menu')){open.open=false;}return;}event.preventDefault();event.stopImmediatePropagation();show(link.getAttribute('data-page-link'),link.getAttribute('data-section'),true);},true);var parts=location.hash.slice(1).split('/');if(parts[0]){show(decodeURIComponent(parts[0]),parts[1]?decodeURIComponent(parts[1]):null,false);}})();</script>
-
+ <script>(function(){var pages=[].slice.call(document.querySelectorAll('[data-page]'));function show(id,section,remember){var target=pages[0];for(var i=0;i<pages.length;i++){if(pages[i].getAttribute('data-page')===id){target=pages[i];}}if(!target){return;}var changed=target.hidden===true;for(var j=0;j<pages.length;j++){pages[j].hidden=pages[j]!==target;}var slug=target.getAttribute('data-page');var links=document.querySelectorAll('a[data-page-link]');for(var k=0;k<links.length;k++){var link=links[k];if(pages.length>1&&link.getAttribute('data-page-link')===slug&&!link.hasAttribute('data-section')&&!link.classList.contains('brand')){link.setAttribute('aria-current','page');}else{link.removeAttribute('aria-current');}}var menus=document.querySelectorAll('details.menu[open]');for(var m=0;m<menus.length;m++){menus[m].open=false;}var element=section?document.getElementById(section):null;if(element){element.scrollIntoView({block:'start'});}else if(changed||!section){window.scrollTo(0,0);}if(remember){try{history.replaceState(null,'','#'+slug+(section?'/'+section:''));}catch(error){}}}document.addEventListener('click',function(event){var node=event.target;var link=node&&node.closest?node.closest('a[data-page-link]'):null;if(!link){var open=document.querySelector('details.menu[open]');if(open&&node&&node.closest&&!node.closest('details.menu')){open.open=false;}return;}event.preventDefault();event.stopImmediatePropagation();show(link.getAttribute('data-page-link'),link.getAttribute('data-section'),true);},true);var parts=location.hash.slice(1).split('/');if(parts[0]){show(decodeURIComponent(parts[0]),parts[1]?decodeURIComponent(parts[1]):null,false);}})();</script>
 <script>(function(){
-var Q=[
- {k:"sport",t:"Quel est ton sport ?",o:["Football","Fitness","Basket","Tennis","Natation","Running","Cyclisme","Boxe"]},
- {k:"niveau",t:"Ton niveau actuel ?",o:["Débutant","Intermédiaire","Avancé"]},
- {k:"objectif",t:"Ton objectif principal ?",o:["Perdre du poids","Prendre du muscle","Progresser dans mon sport","Rester en forme"]},
- {k:"temps",t:"Combien de temps par séance ?",o:["20 min","30 min","45 min","1 h et plus"]},
- {k:"jours",t:"Combien de séances par semaine ?",o:["2","3","4","5 et plus"]}
-];
+var Q=[{k:"sport",t:"Quel est ton sport ?",o:["Football","Fitness","Basket","Tennis","Natation","Running","Cyclisme","Boxe"]},{k:"niveau",t:"Ton niveau actuel ?",o:["Débutant","Intermédiaire","Avancé"]},{k:"objectif",t:"Ton objectif principal ?",o:["Perdre du poids","Prendre du muscle","Progresser dans mon sport","Rester en forme"]},{k:"temps",t:"Combien de temps par séance ?",o:["20 min","30 min","45 min","1 h et plus"]},{k:"jours",t:"Combien de séances par semaine ?",o:["2","3","4","5 et plus"]}];
 var a={},step=0;
 var elStep=document.getElementById("hs-step"),elQ=document.getElementById("hs-question"),elOpt=document.getElementById("hs-options"),elBack=document.getElementById("hs-back-wrap"),elBackBtn=document.getElementById("hs-back"),elRestart=document.getElementById("hs-restart"),sec=document.getElementById("ta-premiere-seance"),elTitre=document.getElementById("hs-seance-titre"),elNom=document.getElementById("hs-seance-nom"),elListe=document.getElementById("hs-seance-liste");
 if(!elOpt){return;}
-function render(){
-  if(step>=Q.length){finish();return;}
-  var q=Q[step];
-  elStep.textContent="Question "+(step+1)+" sur "+Q.length;
-  elQ.textContent=q.t;
-  elOpt.innerHTML="";
-  q.o.forEach(function(v){
-    var b=document.createElement("button");
-    b.type="button";b.className="btn btn-alt";b.textContent=v;
-    b.addEventListener("click",function(){a[q.k]=v;step++;render();});
-    elOpt.appendChild(b);
-  });
-  elBack.hidden = step===0;
-}
-function finish(){
-  elStep.textContent="Ton profil sportif";
-  elQ.textContent="Profil : "+a.sport+" · "+a.niveau+" · "+a.objectif;
-  elOpt.innerHTML="";
-  elBack.hidden=true;
-  var seances={"2":["Lundi","Jeudi"],"3":["Lundi","Mercredi","Vendredi"],"4":["Lundi","Mardi","Jeudi","Samedi"],"5 et plus":["Lundi","Mardi","Mercredi","Jeudi","Samedi"]};
-  var jours=seances[a.jours]||seances["3"];
-  elTitre.textContent="Séance 1 — "+a.sport;
-  elNom.textContent=a.objectif+" · "+a.temps+" · "+a.niveau;
-  elListe.innerHTML="";
-  ["Échauffement 8 min (mobilité + cardio léger)","Bloc principal "+a.temps+" — "+a.sport,"Retour au calme 5 min (étirements)"].forEach(function(t){
-    var li=document.createElement("li");li.textContent=t;elListe.appendChild(li);
-  });
-  var li=document.createElement("li");li.textContent="Jours conseillés : "+jours.join(", ");elListe.appendChild(li);
-  sec.hidden=false;
-  sec.scrollIntoView({block:"start"});
-}
+function render(){if(step>=Q.length){finish();return;}var q=Q[step];elStep.textContent="Question "+(step+1)+" sur "+Q.length;elQ.textContent=q.t;elOpt.innerHTML="";q.o.forEach(function(v){var b=document.createElement("button");b.type="button";b.className="btn btn-alt";b.textContent=v;b.addEventListener("click",function(){a[q.k]=v;step++;render();});elOpt.appendChild(b);});elBack.hidden=step===0;}
+function finish(){elStep.textContent="Ton profil sportif";elQ.textContent="Profil : "+a.sport+" · "+a.niveau+" · "+a.objectif;elOpt.innerHTML="";elBack.hidden=true;var seances={"2":["Lundi","Jeudi"],"3":["Lundi","Mercredi","Vendredi"],"4":["Lundi","Mardi","Jeudi","Samedi"],"5 et plus":["Lundi","Mardi","Mercredi","Jeudi","Samedi"]};var jours=seances[a.jours]||seances["3"];elTitre.textContent="Séance 1 — "+a.sport;elNom.textContent=a.objectif+" · "+a.temps+" · "+a.niveau;elListe.innerHTML="";["Échauffement 8 min (mobilité + cardio léger)","Bloc principal "+a.temps+" — "+a.sport,"Retour au calme 5 min (étirements)"].forEach(function(t){var li=document.createElement("li");li.textContent=t;elListe.appendChild(li);});var li=document.createElement("li");li.textContent="Jours conseillés : "+jours.join(", ");elListe.appendChild(li);sec.hidden=false;sec.scrollIntoView({block:"start"});}
 if(elBackBtn){elBackBtn.addEventListener("click",function(e){e.preventDefault();if(step>0){step--;render();}});}
 if(elRestart){elRestart.addEventListener("click",function(e){e.preventDefault();a={};step=0;sec.hidden=true;render();});}
-render();
-})();</script>
+render();})();</script>
 </body>
 </html>
